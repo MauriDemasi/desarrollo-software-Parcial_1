@@ -3,7 +3,7 @@ import { sequelize } from '../config/database.js';
 export default {
   up: async () => {
     const queryInterface = sequelize.getQueryInterface();
-    await queryInterface.bulkInsert('Pacientes', [
+    const pacientes = [
       {
         dni: 12345678,
         nroHistoriaClinica: 1001,
@@ -12,9 +12,7 @@ export default {
         direccion: 'Calle Falsa 123',
         telefono: '555-0101',
         contactoEmergenciaNombre: 'María García',
-        contactoEmergenciaTelefono: '555-0202',
-        createdAt: new Date(),
-        updatedAt: new Date()
+        contactoEmergenciaTelefono: '555-0202'
       },
       {
         dni: 87654321,
@@ -24,11 +22,24 @@ export default {
         direccion: 'Av. Siempreviva 742',
         telefono: '555-0303',
         contactoEmergenciaNombre: 'Carlos López',
-        contactoEmergenciaTelefono: '555-0404',
-        createdAt: new Date(),
-        updatedAt: new Date()
+        contactoEmergenciaTelefono: '555-0404'
       }
-    ], {});
+    ];
+
+    for (const p of pacientes) {
+      const [exists] = await sequelize.query(
+        'SELECT id FROM Pacientes WHERE dni = :dni',
+        { replacements: { dni: p.dni }, type: sequelize.QueryTypes.SELECT }
+      );
+
+      if (!exists) {
+        await queryInterface.bulkInsert('Pacientes', [{
+          ...p,
+          createdAt: new Date(),
+          updatedAt: new Date()
+        }]);
+      }
+    }
   },
 
   down: async () => {

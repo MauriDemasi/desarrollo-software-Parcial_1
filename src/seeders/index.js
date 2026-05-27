@@ -10,22 +10,10 @@ import enfermeroPorSala from './enfermeroPorSalaSeeder.js';
 
 const runSeeds = async () => {
   try {
-    console.log('Iniciando seeding...');
+    console.log('Iniciando seeding (IF NOT EXISTS)...');
     
-    // Limpiar tablas en orden inverso
-    console.log('Limpiando tablas...');
-    await enfermeroPorSala.down();
-    await tratamientos.down();
-    await citasMedicas.down();
-    await camas.down();
-    await enfermeros.down();
-    await medicos.down();
-    await pacientes.down();
-    await salas.down();
-    await departamentos.down();
-
-    // Insertar datos en orden
-    console.log('Insertando datos...');
+    console.log('Verificando e insertando datos...');
+    
     await departamentos.up();
     await salas.up();
     await pacientes.up();

@@ -8,7 +8,9 @@ const startServer = async () => {
     await testConnection();
 
     // Paso B: Crear tablas (si no existen)
-    await sequelize.sync({ force: true });
+    // Con { force: true } se eliminan las tablas y se crean de nuevo
+    // Con { alter: true } se modifican las tablas existentes
+    await sequelize.sync({ force: false, alter: true });
     console.log('✅ Tablas sincronizadas');
 
     // Paso C: Abrir el puerto
